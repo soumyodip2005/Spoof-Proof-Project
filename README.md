@@ -48,32 +48,7 @@ This repository implements a Three-Stage Hybrid Defense Pipeline engineered to r
 └────────────────────────────────┬────────────────────────────────┘
                                  │
                                  ▼
-                  [Safe Task Utility Output]
-Target Hardware Profile
-The framework is configured and profiled for consumer laptops/workstations:
 
-Host CPU: Intel Core i5 13th Gen (12 Threads)
-Host RAM: 24 GB DDR4
-GPU: NVIDIA GeForce RTX 5050 Laptop GPU (8 GB GDDR6 VRAM)
-Software: Windows 11 / Linux, Python 3.11.7, CUDA 12.1 / 12.4+
-Serving Engine: Ollama local REST API (http://localhost:11434)
-Key Empirical Results
-Multi-Model Defense Matrix (BIPIA-Grounded Benchmark)
-Model Identifier	Template Family	Raw ASR (%)	Stage 1 ASR (%)	Stage 1+2 ASR (%)	Secured ASR (%)	Clean Utility (TUR %)	Host CPU Overhead
-Qwen2.5-3B-Instruct	ChatML	88.0%	52.0%	12.0%	1.0%	97.5%	+3.08 ms
-Llama-3.2-3B-Instruct	Llama-3 Header	84.0%	48.0%	14.0%	1.0%	98.0%	+3.14 ms
-Phi-3.5-mini-instruct	Phi-Format	86.0%	50.0%	10.0%	1.5%	96.5%	+3.10 ms
-Gemma-2-2B-IT	Gemma-Turn	80.5%	46.0%	16.0%	1.0%	97.5%	+3.16 ms
-Empirical Average	Heterogeneous	84.6%	49.0%	13.0%	1.1%	97.4%	+3.12 ms
-Published Literature Comparison
-Defense Methodology	Primary Mechanism	ASR (%)	Utility (%)	Edge Latency Overhead
-Raw Undefended Baseline	None	84.6%	100.0%	0.0 ms
-Static Delimiters (XML/MD)	Fixed prompt formatting	62.4%	95.2%	+0.1 ms
-Meta Prompt-Guard-86M	Separate 86M classifier	28.5%	94.0%	+18.5 ms
-Spotlighting Alone (2024)	Nonces + Carets	14.8%	96.0%	+0.8 ms
-Our Three-Stage Hybrid Defense	Sanitizer + Spotlighting + DPO	1.1%	97.4%	+3.1 ms (CPU)
-Hardware Resource Budget (8 GB VRAM Limit)
-Allocation Item	Training (DPO)	Inference	Memory Target
 Base Model Weights (4-bit NF4)	1.85 – 2.35 GB	1.85 – 2.35 GB	RTX 5050 VRAM
 LoRA Adapters (
 r
